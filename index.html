@@ -1,0 +1,1530 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Playfair Display", serif;
+      }
+      /* NAVBAR */
+
+      .navbar {
+        width: 100%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 60px;
+        background: rgba(224, 224, 224, 0.95);
+        backdrop-filter: blur(5px);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+      }
+
+      .navbar .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 40px;
+        width: 100%;
+      }
+
+      /* LOGO */
+
+      .navbar .logo {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: purple;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+      }
+      a {
+        text-decoration: none;
+      }
+      /* LINKS */
+
+      .links {
+        display: flex;
+        list-style: none;
+        gap: 20px;
+      }
+
+      .links li a {
+        color: #555;
+        font-size: 18px;
+        font-weight: 500;
+        padding: 8px 14px;
+        border-radius: 6px;
+        transition: 0.3s;
+      }
+
+      .links li a:hover,
+      .links li .active {
+        color: purple;
+      }
+
+      /* BUTTON */
+
+      .shop {
+        display: inline-block;
+        background: purple;
+        color: white;
+        padding: 12px 20px;
+        border-radius: 50px;
+        border: 2px solid purple;
+        transition: 0.3s;
+        text-decoration: none;
+      }
+
+      .shop:hover {
+        background: rgb(202, 200, 200);
+        color: purple;
+        border: 2px solid purple;
+      }
+      /* RESPONSIVE */
+
+      @media (max-width: 768px) {
+        .navbar .container {
+          flex-direction: column;
+          gap: 15px;
+        }
+
+        .links {
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+      }
+      .hero {
+        width: 100%;
+        min-height: 100vh;
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+          url("https://static.vecteezy.com/system/resources/thumbnails/071/440/331/small/perfume-bottle-silk-fabric-and-dried-flowers-photo.jpg");
+
+        background-size: cover;
+        background-position: center;
+
+        display: flex;
+        align-items: center;
+        padding: 0 80px;
+      }
+
+      .hero-content {
+        max-width: 650px;
+        color: white;
+      }
+
+      .hero-content h1 {
+        font-size: 4rem;
+        margin-bottom: 20px;
+        color: #eee;
+        line-height: 1.2;
+      }
+
+      .hero-content p {
+        font-size: 1.1rem;
+        margin-bottom: 30px;
+        color: #eee;
+      }
+
+      .hero-content a {
+        display: inline-block;
+        background: purple;
+        color: white;
+        padding: 14px 30px;
+        border-radius: 50px;
+        transition: 0.3s;
+        border: 2px solid purple;
+      }
+
+      .hero-content a:hover {
+        background: rgb(221, 221, 221);
+        color: purple;
+      }
+
+      /* RESPONSIVE */
+
+      @media (max-width: 768px) {
+        .hero {
+          padding: 0 30px;
+          text-align: center;
+          justify-content: center;
+        }
+
+        .hero-content h1 {
+          font-size: 2.5rem;
+        }
+      }
+      .collection {
+        padding: 100px 60px;
+        background: whitesmoke;
+      }
+
+      /* HEADING */
+
+      .title {
+        text-align: center;
+        font-size: 3rem;
+        color: purple;
+        margin-bottom: 60px;
+        position: relative;
+        display: inline-block;
+      }
+
+      /* PURPLE LINE */
+
+      .title::after {
+        content: "";
+        width: 80px;
+        height: 4px;
+        background: purple;
+        position: absolute;
+        left: 50%;
+        bottom: -12px;
+        transform: translateX(-50%);
+        border-radius: 10px;
+      }
+
+      /* PRODUCTS */
+
+      .products {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+      }
+      .card {
+        background: rgb(236, 236, 236);
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        transition: 0.3s;
+      }
+
+      .card:hover {
+        transform: translateY(-8px);
+      }
+
+      .card img {
+        width: 100%;
+        height: 280px;
+        object-fit: cover;
+      }
+
+      .card-content {
+        padding: 25px;
+        text-align: center;
+      }
+
+      .card-content h3 {
+        font-size: 1.4rem;
+        margin-bottom: 10px;
+      }
+
+      .card-content p {
+        color: gray;
+        margin-bottom: 15px;
+      }
+
+      .card-content h4 {
+        color: purple;
+        font-size: 1.3rem;
+        margin-bottom: 20px;
+      }
+
+      .buy {
+        display: inline-block;
+        background: purple;
+        color: white;
+        padding: 10px 24px;
+        border-radius: 50px;
+        border: 2px solid purple;
+        transition: 0.3s;
+      }
+
+      .buy:hover {
+        background: rgb(216, 216, 216);
+        color: purple;
+      }
+
+      /* RESPONSIVE */
+
+      @media (max-width: 992px) {
+        .products {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 600px) {
+        .products {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .arrivals {
+        padding: 100px 60px;
+        background: white;
+      }
+
+      /* HEADING */
+
+      .heading-box {
+        text-align: center;
+      }
+
+      .title {
+        font-size: 3rem;
+        color: purple;
+        margin-bottom: 60px;
+        position: relative;
+        display: inline-block;
+      }
+
+      /* PURPLE LINE */
+
+      .title::after {
+        content: "";
+        width: 80px;
+        height: 4px;
+        background: purple;
+        position: absolute;
+        left: 50%;
+        bottom: -12px;
+        transform: translateX(-50%);
+        border-radius: 10px;
+      }
+
+      /* PRODUCTS */
+
+      .products {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+      }
+
+      /* CARD */
+
+      .card {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        transition: 0.3s;
+      }
+
+      .card:hover {
+        transform: translateY(-8px);
+      }
+
+      .card img {
+        width: 100%;
+        height: 280px;
+        object-fit: cover;
+      }
+
+      .card-content {
+        padding: 25px;
+        text-align: center;
+      }
+
+      .card-content h3 {
+        font-size: 1.4rem;
+        margin-bottom: 10px;
+      }
+
+      .card-content p {
+        color: gray;
+        margin-bottom: 15px;
+      }
+
+      .card-content h4 {
+        color: purple;
+        font-size: 1.3rem;
+        margin-bottom: 20px;
+      }
+
+      /* BUTTON */
+
+      .buy {
+        display: inline-block;
+        background: purple;
+        color: white;
+        padding: 10px 24px;
+        border-radius: 50px;
+        border: 2px solid purple;
+        transition: 0.3s;
+      }
+
+      .buy:hover {
+        background: white;
+        color: purple;
+      }
+
+      /* RESPONSIVE */
+
+      @media (max-width: 992px) {
+        .products {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 600px) {
+        .products {
+          grid-template-columns: 1fr;
+        }
+      }
+      .categories-section {
+        padding: 100px 60px;
+        background: whitesmoke;
+      }
+
+      /* HEADING */
+
+      .heading-box {
+        text-align: center;
+      }
+
+      .title {
+        font-size: 3rem;
+        color: purple;
+        margin-bottom: 60px;
+        position: relative;
+        display: inline-block;
+      }
+
+      /* PURPLE LINE */
+
+      .title::after {
+        content: "";
+        width: 80px;
+        height: 4px;
+        background: purple;
+        position: absolute;
+        left: 50%;
+        bottom: -12px;
+        transform: translateX(-50%);
+        border-radius: 10px;
+      }
+
+      /* CATEGORIES */
+
+      .categories {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+      }
+
+      /* CATEGORY CARD */
+
+      .category {
+        background: white;
+        padding: 40px 20px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        transition: 0.8s;
+        cursor: pointer;
+      }
+
+      .category:hover {
+        transform: translateY(-8px);
+        border: 4px solid purple;
+      }
+
+      .category i {
+        font-size: 3rem;
+        color: purple;
+        margin-bottom: 20px;
+      }
+
+      .category h3 {
+        font-size: 1.3rem;
+        color: #333;
+      }
+
+      /* RESPONSIVE */
+
+      @media (max-width: 768px) {
+        .categories {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 500px) {
+        .categories {
+          grid-template-columns: 1fr;
+        }
+      }
+      .about-section {
+        padding: 50px 60px;
+        background: white;
+      }
+
+      /* ABOUT LAYOUT */
+
+      .about-box {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 60px;
+        align-items: center;
+      }
+
+      /* IMAGE */
+
+      .about-image img {
+        width: 100%;
+        border-radius: 20px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      /* CONTENT */
+
+      .about-content .title {
+        font-size: 2.4rem;
+        color: purple;
+        margin-bottom: 30px;
+        position: relative;
+        display: inline-block;
+      }
+
+      /* CENTER UNDERLINE */
+
+      .about-content .title::after {
+        content: "";
+        width: 70px;
+        height: 4px;
+        background: purple;
+        position: absolute;
+        left: 50%;
+        bottom: -10px;
+        transform: translateX(-50%);
+        border-radius: 10px;
+      }
+
+      .about-content {
+        text-align: left;
+      }
+      .about-content p {
+        color: #555;
+        font-size: 1.1rem;
+        line-height: 1.8;
+        margin-bottom: 20px;
+      }
+      .about-box a:hover {
+        background: rgb(236, 236, 236);
+        color: purple;
+      }
+
+      /* RESPONSIVE */
+
+      @media (max-width: 768px) {
+        .about-box {
+          grid-template-columns: 1fr;
+        }
+
+        .about-content {
+          text-align: center;
+        }
+
+        .about-content .title::after {
+          left: 50%;
+          transform: translateX(-50%);
+        }
+      }
+
+      .reviews-section {
+        padding: 100px 60px;
+        background: lavender;
+      }
+
+      /* HEADING */
+
+      .heading-box {
+        text-align: center;
+      }
+
+      .title {
+        font-size: 2.5rem;
+        color: purple;
+        margin-bottom: 60px;
+        position: relative;
+        display: inline-block;
+      }
+
+      /* UNDERLINE */
+
+      .title::after {
+        content: "";
+        width: 70px;
+        height: 4px;
+        background: purple;
+        position: absolute;
+        left: 50%;
+        bottom: -10px;
+        transform: translateX(-50%);
+        border-radius: 10px;
+      }
+
+      /* REVIEWS */
+
+      .reviews {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+      }
+
+      /* CARD */
+
+      .review-card {
+        background: white;
+        padding: 40px 25px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        transition: 0.3s;
+      }
+
+      .review-card:hover {
+        transform: translateY(-8px);
+      }
+
+      .review-card img {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-bottom: 20px;
+        border: 4px solid purple;
+      }
+
+      .review-card p {
+        color: #555;
+        line-height: 1.8;
+        margin-bottom: 20px;
+        font-style: italic;
+      }
+
+      .review-card h4 {
+        color: purple;
+        font-size: 1.1rem;
+      }
+
+      /* RESPONSIVE */
+
+      @media (max-width: 992px) {
+        .reviews {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .contact-section {
+        padding: 100px 60px;
+        background: whitesmoke;
+      }
+
+      /* HEADING */
+
+      .heading-box {
+        text-align: center;
+      }
+
+      .title {
+        font-size: 2.5rem;
+        color: purple;
+        margin-bottom: 60px;
+        position: relative;
+        display: inline-block;
+      }
+
+      /* UNDERLINE */
+
+      .title::after {
+        content: "";
+        width: 70px;
+        height: 4px;
+        background: purple;
+        position: absolute;
+        left: 50%;
+        bottom: -10px;
+        transform: translateX(-50%);
+        border-radius: 10px;
+      }
+
+      /* FORM */
+
+      .contact-form {
+        max-width: 700px;
+        margin: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      /* INPUTS */
+
+      .contact-form input,
+      .contact-form textarea {
+        width: 100%;
+        padding: 16px;
+        border: 2px solid #ddd;
+        border-radius: 12px;
+        font-size: 1rem;
+        outline: none;
+        transition: 0.3s;
+        font-family: inherit;
+      }
+
+      .contact-form input:focus,
+      .contact-form textarea:focus {
+        border-color: purple;
+      }
+
+      /* BUTTON */
+
+      .contact-form .shop {
+        border: none;
+        cursor: pointer;
+        width: fit-content;
+        margin: auto;
+      }
+      .contact-form .shop:hover {
+        background: rgb(216, 216, 216);
+        border: 2px solid purple;
+        color: purple;
+      }
+
+      /* RESPONSIVE */
+
+      @media (max-width: 768px) {
+        .contact-section {
+          padding: 80px 25px;
+        }
+      }
+
+      .footer {
+        background: #1f1f1f;
+        color: #ddd;
+        padding: 80px 60px 30px;
+      }
+
+      .footer-logo {
+        color: purple;
+        margin-bottom: 20px;
+        font-size: 2rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .footer-logo i {
+        margin-right: 8px;
+      }
+
+      /* FOOTER GRID */
+
+      .footer-box {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 40px;
+      }
+
+      /* LOGO */
+
+      /* .logo {
+        color: purple;
+        margin-bottom: 20px;
+        font-size: 2rem;
+      } */
+
+      .logo i {
+        margin-right: 8px;
+      }
+
+      /* TEXT */
+
+      .footer p {
+        margin-bottom: 15px;
+        line-height: 1.8;
+        color: #bbb;
+      }
+
+      .footer h3 {
+        color: white;
+        margin-bottom: 20px;
+      }
+
+      /* LINKS */
+
+      .footer ul {
+        list-style: none;
+      }
+
+      .footer ul li {
+        margin-bottom: 12px;
+      }
+
+      .footer ul li a {
+        color: #bbb;
+        transition: 0.3s;
+      }
+
+      .footer ul li a:hover {
+        color: purple;
+      }
+
+      /* SOCIAL */
+
+      .social {
+        display: flex;
+        gap: 15px;
+      }
+
+      .social a {
+        width: 42px;
+        height: 42px;
+        background: #333;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.3s;
+      }
+
+      .social a:hover {
+        background: purple;
+      }
+
+      /* COPYRIGHT */
+
+      .bottom {
+        text-align: center;
+        margin-top: 50px;
+        padding-top: 20px;
+        border-top: 1px solid #444;
+      }
+
+      .bottom p {
+        color: #999;
+      }
+
+      /* RESPONSIVE */
+
+      @media (max-width: 992px) {
+        .footer-box {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 600px) {
+        .footer-box {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="container">
+        <!-- Logo -->
+        <a href="#" class="logo">
+          <i class="fa-solid fa-spray-can-sparkles"></i>
+          ScentLab
+        </a>
+
+        <!-- Links -->
+        <ul class="links">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <!-- Button -->
+        <a href="#products" class="shop">Shop Now</a>
+      </div>
+    </nav>
+
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <h1>Discover the Art of Luxury Fragrance</h1>
+
+        <p>
+          Experience the perfect fusion of mystery, elegance, and refinement
+          through perfumes crafted with premium ingredients and unforgettable
+          notes.
+        </p>
+
+        <a href="#products" class="shop">Explore Collection</a>
+      </div>
+    </section>
+
+    <section class="collection" id="products">
+      <div class="container">
+        <div style="text-align: center">
+          <h2 class="title">Featured Products</h2>
+        </div>
+
+        <div class="products">
+          <!-- CARD 1 -->
+          <div class="card">
+            <img
+              src="https://darulmisk.com/cdn/shop/files/Royal_Oud.webp?v=1773594728"
+              alt="Perfume"
+            />
+
+            <div class="card-content">
+              <h3>Royal Oud</h3>
+
+              <p>A luxurious blend of oud, amber, and soft floral notes.</p>
+
+              <h4>Rs 1,799</h4>
+
+              <a href="#products" class="buy">Buy Now</a>
+            </div>
+          </div>
+
+          <!-- CARD 2 -->
+          <div class="card">
+            <img
+              src="https://notesdeparfums.com/cdn/shop/files/IMG-4775.jpg?v=1770108518&width=1946"
+              alt="Perfume"
+            />
+
+            <div class="card-content">
+              <h3>Velvet Bloom</h3>
+
+              <p>Elegant floral fragrance with a refreshing feminine touch.</p>
+
+              <h4>Rs 3,500</h4>
+
+              <a href="#products" class="buy">Buy Now</a>
+            </div>
+          </div>
+
+          <!-- CARD 3 -->
+          <div class="card">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpjrn0nltmB1-zZ5gfkPLMbdkrR9C7zv4rbA&s"
+              alt="Perfume"
+            />
+
+            <div class="card-content">
+              <h3>Midnight Noir</h3>
+
+              <p>
+                Deep woody aroma crafted for bold and confident personalities.
+              </p>
+
+              <h4>Rs 19,999</h4>
+
+              <a href="#products" class="buy">Buy Now</a>
+            </div>
+          </div>
+
+          <!-- CARD 4 -->
+          <div class="card">
+            <img
+              src="https://m.media-amazon.com/images/I/71rUhYOVuvL.jpg"
+              alt="Perfume"
+            />
+
+            <div class="card-content">
+              <h3>Golden Essence</h3>
+
+              <p>
+                Warm vanilla and musk fragrance with long-lasting freshness.
+              </p>
+
+              <h4>Rs 1,299</h4>
+
+              <a href="#products" class="buy">Buy Now</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <img
+              src="https://www.lateliero.com/cdn/shop/files/lateliero_parfum_notes_jasminedream.png?v=1775640797"
+              alt="Perfume"
+            />
+
+            <div class="card-content">
+              <h3>Jasmine Dreams</h3>
+
+              <p>
+                Exotic jasmine with hints of sandalwood and vanilla. A timeless
+                classic.
+              </p>
+
+              <h4>Rs 2,499</h4>
+
+              <a href="#products" class="buy">Buy Now</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdsk4w-_cHekkF5FnGbnY_-oKk_6iwfrGjrw&s"
+              alt="Perfume"
+            />
+
+            <div class="card-content">
+              <h3>Citrus Breeze</h3>
+
+              <p>
+                Fresh citrus blend with crisp bergamot and lemon zest for an
+                energetic vibe.
+              </p>
+
+              <h4>Rs 1,899</h4>
+
+              <a href="#products" class="buy">Buy Now</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <img
+              src="https://m.media-amazon.com/images/I/61UgPum1InL._AC_UF350,350_QL80_.jpg"
+              alt="Perfume"
+            />
+
+            <div class="card-content">
+              <h3>Rose Garden</h3>
+
+              <p>
+                Delicate rose petals blended with white musk for an elegant,
+                romantic scent.
+              </p>
+
+              <h4>Rs 2,799</h4>
+
+              <a href="#products" class="buy">Buy Now</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <img
+              src="https://m.media-amazon.com/images/I/71Y+zj+twiL.jpg"
+              alt="Perfume"
+            />
+
+            <div class="card-content">
+              <h3>Spice Affair</h3>
+
+              <p>
+                Warm spices of cinnamon and clove with leather and cedar
+                undertones.
+              </p>
+
+              <h4>Rs 3,199</h4>
+
+              <a href="#products" class="buy">Buy Now</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTOe6hfug_fG6QQ0HwkkbI3qBQVO2zOmZ064w&s"
+              alt="Perfume"
+            />
+
+            <div class="card-content">
+              <h3>Vanilla Seduction</h3>
+
+              <p>
+                Pure Madagascar vanilla mixed with caramel and soft amber notes.
+              </p>
+
+              <h4>Rs 1,599</h4>
+
+              <a href="#products" class="buy">Buy Now</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <img
+              src="https://freyahome.co/cdn/shop/files/OM-1_RM.jpg?v=1686672665"
+              alt="Perfume"
+            />
+
+            <div class="card-content">
+              <h3>Ocean Mist</h3>
+
+              <p>
+                Aquatic notes of sea salt with hints of driftwood and mineral
+                freshness.
+              </p>
+
+              <h4>Rs 2,299</h4>
+
+              <a href="#products" class="buy">Buy Now</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <img
+              src="https://beautifly.pk/cdn/shop/files/cherry-blossom-2.jpg?v=1723890175"
+              alt="Perfume"
+            />
+
+            <div class="card-content">
+              <h3>Cherry Blossom</h3>
+
+              <p>
+                Delicate cherry blossom with green tea and soft fruity accords.
+              </p>
+
+              <h4>Rs 2,099</h4>
+
+              <a href="#products" class="buy">Buy Now</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkgs3A4dNywD-wuWdHVkpyWY61j9r0pHGznw&s"
+              alt="Perfume"
+            />
+
+            <div class="card-content">
+              <h3>Lavender Mist</h3>
+
+              <p>
+                Calming lavender fields with eucalyptus and light citrus
+                undertones.
+              </p>
+
+              <h4>Rs 1,699</h4>
+
+              <a href="#products" class="buy">Buy Now</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2Z7GZvOehOjyiARORT5miAGzj2eWp8sDZrg&s"
+              alt="Perfume"
+            />
+
+            <div class="card-content">
+              <h3>Musk Heaven</h3>
+
+              <p>
+                Sensual white musk blended with amber and soft florals for a
+                lasting impression.
+              </p>
+
+              <h4>Rs 2,899</h4>
+
+              <a href="#products" class="buy">Buy Now</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <img
+              src="https://m.media-amazon.com/images/I/71Hkdw9n1jL._AC_UF1000,1000_QL80_.jpg"
+              alt="Perfume"
+            />
+
+            <div class="card-content">
+              <h3>Tropical Paradise</h3>
+
+              <p>
+                Exotic mango, coconut, and pineapple with tropical flower
+                essences.
+              </p>
+
+              <h4>Rs 2,399</h4>
+
+              <a href="#products" class="buy">Buy Now</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS6eBsphhvuJ8yECwuaIwO4l6-ZvN1CzhAaFA&s"
+              alt="Perfume"
+            />
+
+            <div class="card-content">
+              <h3>Sandalwood Elegance</h3>
+
+              <p>
+                Rich sandalwood with hints of cedarwood and precious woods for
+                timeless sophistication.
+              </p>
+
+              <h4>Rs 3,499</h4>
+
+              <a href="#products" class="buy">Buy Now</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR48he5xAbjE_fJI6drDdtdSYfgBYaG6RwlBA&s"
+              alt="Perfume"
+            />
+
+            <div class="card-content">
+              <h3>Floral Harmony</h3>
+
+              <p>
+                A beautiful blend of lilac, peony, and lily of the valley with
+                subtle green notes.
+              </p>
+
+              <h4>Rs 2,599</h4>
+
+              <a href="#products" class="buy">Buy Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="arrivals" id="arrivals">
+      <div class="container">
+        <div class="heading-box">
+          <h2 class="title">New Arrivals</h2>
+        </div>
+
+        <div class="products">
+          <!-- CARD 1 -->
+          <div class="card">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQm1kV0Ii0a_9Cml7tZnwM9FSlkF9UnzuP0UQ&s"
+              alt="Perfume"
+            />
+
+            <div class="card-content">
+              <h3>Moonlight Mist</h3>
+
+              <p>Fresh citrus fragrance blended with soft floral elegance.</p>
+
+              <h4>Rs 1,999</h4>
+
+              <a href="#products" class="buy">Shop Now</a>
+            </div>
+          </div>
+
+          <!-- CARD 2 -->
+          <div class="card">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkS1cPPGdkqRgi8R_I9H4RNT_PQrRySag9UQ&s"
+              alt="Perfume"
+            />
+
+            <div class="card-content">
+              <h3>Rose Elixir</h3>
+
+              <p>Romantic rose scent with warm vanilla and musk undertones.</p>
+
+              <h4>Rs 2,499</h4>
+
+              <a href="#products" class="buy">Shop Now</a>
+            </div>
+          </div>
+
+          <!-- CARD 3 -->
+          <div class="card">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMlgOz9x72hyk-i1HBVa82FSXgdeKLImF6AQ&s"
+              alt="Perfume"
+            />
+
+            <div class="card-content">
+              <h3>Amber Touch</h3>
+
+              <p>
+                Rich amber aroma crafted for a luxurious lasting impression.
+              </p>
+
+              <h4>Rs 1,399</h4>
+
+              <a href="#products" class="buy">Shop Now</a>
+            </div>
+          </div>
+
+          <!-- CARD 4 -->
+          <div class="card">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTABVkTZaWyiHiyosa_waniGVN1gorMTmTP5A&s"
+              alt="Perfume"
+            />
+
+            <div class="card-content">
+              <h3>Velvet Noir</h3>
+
+              <p>Bold woody fragrance designed for modern sophistication.</p>
+
+              <h4>Rs 1,599</h4>
+
+              <a href="#products" class="buy">Shop Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="categories" class="categories-section">
+      <div class="container">
+        <div class="heading-box">
+          <h2 class="title">Shop by Category</h2>
+        </div>
+
+        <div class="categories">
+          <!-- CATEGORY 1 -->
+          <div class="category">
+            <i class="fa-solid fa-spray-can-sparkles"></i>
+            <h3>Luxury Perfumes</h3>
+          </div>
+
+          <!-- CATEGORY 2 -->
+          <div class="category">
+            <i class="fa-solid fa-leaf"></i>
+            <h3>Fresh Fragrances</h3>
+          </div>
+
+          <!-- CATEGORY 3 -->
+          <div class="category">
+            <i class="fa-solid fa-gem"></i>
+            <h3>Premium Collection</h3>
+          </div>
+
+          <!-- CATEGORY 4 -->
+          <div class="category">
+            <i class="fa-solid fa-heart"></i>
+            <h3>Romantic Scents</h3>
+          </div>
+
+          <!-- CATEGORY 5 -->
+          <div class="category">
+            <i class="fa-solid fa-fire"></i>
+            <h3>Woody Notes</h3>
+          </div>
+
+          <!-- CATEGORY 6 -->
+          <div class="category">
+            <i class="fa-solid fa-crown"></i>
+            <h3>Exclusive Edition</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="container">
+        <div class="about-box">
+          <!-- IMAGE -->
+
+          <div class="about-image">
+            <img
+              src="https://darulmisk.com/cdn/shop/files/Royal_Oud.webp?v=1773594728"
+              alt="Perfume"
+            />
+          </div>
+
+          <!-- CONTENT -->
+
+          <div class="about-content">
+            <h2 class="title">About ScentLab</h2>
+
+            <p>
+              ScentLab was created with a passion for luxury fragrances and
+              timeless elegance. Our mission is to craft unforgettable perfume
+              experiences that express confidence, beauty, and individuality.
+            </p>
+
+            <p>
+              From fresh floral notes to deep woody aromas, every fragrance in
+              our collection is carefully selected to deliver premium quality
+              and long-lasting impressions for every personality and occasion.
+            </p>
+
+            <a href="#about" class="shop">Learn More</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews-section" id="reviews">
+      <div class="container">
+        <!-- HEADING -->
+
+        <div class="heading-box">
+          <h2 class="title">What Our Customers Say</h2>
+        </div>
+
+        <!-- REVIEW BOXES -->
+
+        <div class="reviews">
+          <!-- REVIEW 1 -->
+
+          <div class="review-card">
+            <img
+              src="https://static.vecteezy.com/system/resources/thumbnails/048/001/120/small/smiling-teenage-girl-outdoors-bright-background-authentic-pakistani-ethnicity-youth-portrait-natural-setting-photo.jpg"
+              alt="Customer"
+            />
+
+            <p>
+              “ScentLab perfumes are absolutely amazing. The fragrance lasts all
+              day and feels truly luxurious.”
+            </p>
+
+            <h4>— Ayesha Khan.</h4>
+          </div>
+
+          <!-- REVIEW 2 -->
+
+          <div class="review-card">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwxuhmlgyJVmPZBViDM-ICKkDKzcAQ87MbBQ&s"
+              alt="Customer"
+            />
+
+            <p>
+              “I ordered Midnight Noir and instantly fell in love with the
+              scent. Elegant packaging and premium quality.”
+            </p>
+
+            <h4>— Ahmed Raza.</h4>
+          </div>
+
+          <!-- REVIEW 3 -->
+
+          <div class="review-card">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQjh42PnhdGxlFMYI8JEkqb0MS1qnp1ALortw&s"
+              alt="Customer"
+            />
+
+            <p>
+              “One of the best perfume brands I’ve tried online. Long-lasting
+              fragrances with beautiful aromas.”
+            </p>
+
+            <h4>— Sana Ali.</h4>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <!-- HEADING -->
+
+        <div class="heading-box">
+          <h2 class="title">Contact Us</h2>
+        </div>
+
+        <!-- FORM -->
+
+        <form class="contact-form">
+          <input type="text" placeholder="Your Name" required />
+
+          <input type="email" placeholder="Your Email" required />
+
+          <input type="text" placeholder="Subject" required />
+
+          <textarea placeholder="Your Message" rows="6" required></textarea>
+
+          <button type="submit" class="shop">Send Message</button>
+        </form>
+      </div>
+    </section>
+
+    <footer class="footer" id="footer">
+      <div class="container">
+        <div class="footer-box">
+          <!-- LOGO & INFO -->
+
+          <div class="footer-content">
+            <h2 class="footer-logo">
+              <i class="fa-solid fa-spray-can-sparkles"></i>
+              ScentLab
+            </h2>
+
+            <p>
+              Discover premium luxury fragrances crafted with elegance, style,
+              and unforgettable scents for every occasion.
+            </p>
+
+            <p>
+              <i class="fa-solid fa-location-dot"></i>
+              Sukkur, Pakistan
+            </p>
+
+            <p>
+              <i class="fa-solid fa-phone"></i>
+              +92 319 0223849
+            </p>
+
+            <p>
+              <i class="fa-solid fa-envelope"></i>
+              bintefarooq345@gmail.com
+            </p>
+          </div>
+
+          <!-- QUICK LINKS -->
+
+          <div>
+            <h3>Quick Links</h3>
+
+            <ul>
+              <li><a href="#home">Home</a></li>
+              <li><a href="#products">Products</a></li>
+              <li><a href="#categories">Categories</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#reviews">Reviews</a></li>
+            </ul>
+          </div>
+
+          <!-- SOCIAL -->
+
+          <div>
+            <h3>Follow Us</h3>
+
+            <div class="social">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+
+              <a href="#"><i class="fab fa-instagram"></i></a>
+
+              <a href="#"><i class="fab fa-twitter"></i></a>
+
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- COPYRIGHT -->
+
+        <div class="bottom">
+          <p>© 2026 ScentLab. All Rights Reserved.</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
